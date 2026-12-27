@@ -293,6 +293,15 @@ def draw():
     c.ellipse(306, 662, 30, 12, FLOUR, 0.28)
     c.ellipse(742, 718, 30, 12, FLOUR, 0.24)
 
+    # crumbs tumbling off the loaf
+    for cx, cy, r in ((602, 770, 6.2), (624, 798, 4.6), (586, 818, 3.4), (650, 782, 3.6), (566, 806, 2.8)):
+        c.ellipse(cx, cy, r, r * 0.8, (186, 112, 50))
+    c.ellipse(470, 556, 118, 44, (255, 212, 150), 0.18)
+
+    # warm window light down the robot's lit side
+    c.path(arc(505, 420, 93, 85, 146, 214, 10), 4.2, (255, 238, 208), 0.30)
+    c.path([(431, 322), (452, 314), (488, 312)], 3.4, (255, 244, 222), 0.32)
+
     # flour puff and dust motes in the air
     rng = random.Random(4242)
     for x, y, r in (
